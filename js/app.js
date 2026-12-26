@@ -598,7 +598,7 @@
       $('listHead').innerHTML = _t('found', { n: items.length });
     } else {
       items = (S.visible || []).slice();
-      $('listHead').innerHTML = _t('shown', { w: when(S.year), n: items.length });
+      $('listHead').innerHTML = _t(LANG === 'en' && items.length === 1 ? 'shown1' : 'shown', { w: when(S.year), n: items.length });
     }
     items.sort(function (a, b) { return a.rank - b.rank || String(L(a, 'short')).localeCompare(String(L(b, 'short')), LANG); });
     if (S.q && !q) {
@@ -757,12 +757,12 @@
     if (see) h += '<h3>' + _t('hSee') + '</h3><div class="see">' + esc(see) + '</div>';
     if (it.events && it.events.length) {
       h += '<h3>' + _t('hEvents') + '</h3><ul class="events">' + it.events.map(function (e, i) {
-        var yr = e.y + (e.y2 && e.y2 !== e.y ? '~' + (Math.floor(e.y / 100) === Math.floor(e.y2 / 100) ? String(e.y2).slice(-2) : e.y2) : '');
+        var yr = e.y + (e.y2 && e.y2 !== e.y ? (en ? '-' : '~') + (Math.floor(e.y / 100) === Math.floor(e.y2 / 100) ? String(e.y2).slice(-2) : e.y2) : '');
         var w = en && EN[it.id] ? EN[it.id].ev[i] : e.w;
         return '<li><span class="yr" data-goyear="' + clamp(e.y, YMIN, NOW) + '" title="' + _t('goYear') + '">' + yr + '</span><span><span class="k">' + esc(_t('evt')[e.t] || _t('evElse')) + '</span>' + esc(w || '') + '</span></li>';
       }).join('') + '</ul>';
     }
-    if (it.notes && it.notes.length) h += en ? '<p class="ennote">' + _t('notes', { n: it.notes.length }) + '</p>'
+    if (it.notes && it.notes.length) h += en ? '<p class="ennote">' + _t(it.notes.length === 1 ? 'notes1' : 'notes', { n: it.notes.length }) + '</p>'
       : '<details class="notebox"><summary>' + _t('notes', { n: it.notes.length }) + '</summary><ul class="notes">' + it.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></details>';
     var nm = encodeURIComponent(it.short.replace(/[,]/g, ' ')), A = function (u, s, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + esc(u) + '" target="_blank" rel="noopener">' + s + '</a>'; };
     h += '<div class="links">';
@@ -1151,7 +1151,7 @@
       ART.styles = m.styles; ART.tiles = m.tiles; m = null; $('d-map').remove();
     }
     var get = ART ? function (u) { return Promise.resolve(JSON.parse($('d-' + u.replace(/^data\/|\.\w+$/g, '')).textContent)); } : function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); };
-    Promise.all([get('data/buildings.json?v=a8632f07'), PUB ? { items: [] } : get('data/questions.json'), get('data/wall.geojson?v=ad807c11'), loadStyle(), get('data/en.json?v=9fad81a9'), get('data/courses.json?v=274f2f8d')]).then(function (res) {
+    Promise.all([get('data/buildings.json?v=c8131cad'), PUB ? { items: [] } : get('data/questions.json'), get('data/wall.geojson?v=ad807c11'), loadStyle(), get('data/en.json?v=5217674f'), get('data/courses.json?v=a2a08994')]).then(function (res) {
       DATA = res[0]; QS = res[1]; WALL = res[2]; EN = res[4]; WALKS = res[5];
       WALKS.items.forEach(function (w) { walkById[w.id] = w; });
       DATA.items.forEach(function (it) { byId[it.id] = it; });
