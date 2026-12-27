@@ -1151,7 +1151,7 @@
       ART.styles = m.styles; ART.tiles = m.tiles; m = null; $('d-map').remove();
     }
     var get = ART ? function (u) { return Promise.resolve(JSON.parse($('d-' + u.replace(/^data\/|\.\w+$/g, '')).textContent)); } : function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); };
-    Promise.all([get('data/buildings.json?v=70d5594e'), PUB ? { items: [] } : get('data/questions.json'), get('data/wall.geojson?v=ad807c11'), loadStyle(), get('data/en.json?v=4252e738'), get('data/courses.json?v=a2a08994')]).then(function (res) {
+    Promise.all([get('data/buildings.json?v=8564faca'), PUB ? { items: [] } : get('data/questions.json'), get('data/wall.geojson?v=ad807c11'), loadStyle(), get('data/en.json?v=e6a9e383'), get('data/courses.json?v=ba1bc1f0')]).then(function (res) {
       DATA = res[0]; QS = res[1]; WALL = res[2]; EN = res[4]; WALKS = res[5];
       WALKS.items.forEach(function (w) { walkById[w.id] = w; });
       DATA.items.forEach(function (it) { byId[it.id] = it; });
