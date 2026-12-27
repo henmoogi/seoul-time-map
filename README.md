@@ -12,6 +12,7 @@
 | 건물 194곳 | 직접 조사. 출처는 카드마다 적었습니다 | |
 | 바탕 지도 | [OpenFreeMap](https://openfreemap.org) © [OpenMapTiles](https://www.openmaptiles.org/) Data from [OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL |
 | 한양도성 선, 걷는 길, 일부 위치 | © OpenStreetMap contributors | ODbL 1.0 |
+| 글꼴 | 고운바탕, 송명 ([Google Fonts](https://github.com/google/fonts)) | SIL Open Font License 1.1 (`fonts/LICENSE.txt`) |
 | 지도 라이브러리 | MapLibre GL JS | BSD-3-Clause (`vendor/LICENSE.txt`) |
 
 국가유산청이나 서울시가 만들거나 감수한 지도가 아닙니다.
